@@ -691,6 +691,10 @@ Because python-dotenv is used to parse the file, bash-like semantics such as `ex
 (depending on your OS and environment) may allow your dotenv file to also be used with `source`,
 see [python-dotenv's documentation](https://saurabh-kumar.com/python-dotenv/#usages) for more details.
 
+In addition to regular files, pydantic-settings also supports reading dotenv content from named pipes (FIFOs).
+This is useful with tools like [1Password Environments](https://developer.1password.com/docs/cli/secrets-environment-variables/),
+which inject secrets via a FIFO rather than writing them to disk.
+
 Pydantic settings consider `extra` config in case of dotenv file. It means if you set the `extra=forbid` (*default*)
 on `model_config` and your dotenv file contains an entry for a field that is not defined in settings model,
 it will raise `ValidationError` in settings construction.
